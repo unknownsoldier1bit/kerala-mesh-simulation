@@ -1,0 +1,9 @@
+run_id,event_time_s,event,flow,route_available,recovered,recovery_s,recovery_from_next_send_s,outage_s,censored_at_s,sent_in_window,delivered_in_window
+olsr_hello05_uniform_50_n100_s9,70.0,fail,1,True,True,4.591594000000001,4.512791000000007,4.591594000000001,448.0,6,5
+olsr_hello05_uniform_50_n100_s9,70.0,fail,3,True,False,,,378.0,448.0,0,0
+olsr_hello05_uniform_50_n100_s9,90.0,fail,16,True,True,2.2685110000000037,0.0024099999999975807,2.2685110000000037,448.0,5,5
+olsr_hello05_uniform_50_n100_s9,92.667,fail,9,True,False,,,355.33299999999997,448.0,0,0
+olsr_hello05_uniform_50_n100_s9,110.0,fail,8,True,True,18.20429200000001,0.0024099999999975807,18.20429200000001,448.0,0,0
+olsr_hello05_uniform_50_n100_s9,127.0,fail,10,True,True,16.464068999999995,0.0015359999999873253,16.464068999999995,448.0,0,0
+olsr_hello05_uniform_50_n100_s9,252.0,fail,15,True,True,31.87572799999998,31.734676999999976,31.87572799999998,448.0,1,0
+olsr_hello05_uniform_50_n100_s9,427.0,fail,5,False,False,,,21.0,448.0,0,0

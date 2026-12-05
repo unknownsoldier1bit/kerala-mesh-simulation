@@ -1,0 +1,6 @@
+run_id,event_time_s,event,flow,route_available,recovered,recovery_s,recovery_from_next_send_s,outage_s,censored_at_s,sent_in_window,delivered_in_window
+olsr_hello05_kerala_50_n100_s5,131.0,fail,18,True,False,,,317.0,448.0,1,0
+olsr_hello05_kerala_50_n100_s5,159.0,fail,15,True,True,48.79161500000001,0.001536000000015747,48.79161500000001,448.0,0,0
+olsr_hello05_kerala_50_n100_s5,255.0,fail,17,True,True,5.421850000000006,0.0015359999999873253,5.421850000000006,448.0,5,5
+olsr_hello05_kerala_50_n100_s5,366.0,fail,4,True,True,8.738439000000028,8.552658000000008,8.738439000000028,448.0,8,5
+olsr_hello05_kerala_50_n100_s5,421.0,fail,17,True,True,16.06528400000002,0.0015360000000441687,16.06528400000002,448.0,0,0

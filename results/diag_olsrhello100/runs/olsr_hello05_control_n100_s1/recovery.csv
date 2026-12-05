@@ -1,0 +1,6 @@
+run_id,event_time_s,event,flow,route_available,recovered,recovery_s,recovery_from_next_send_s,outage_s,censored_at_s,sent_in_window,delivered_in_window
+olsr_hello05_control_n100_s1,210.0,fail,3,True,True,11.698371000000009,0.001536000000015747,11.698371000000009,448.0,0,0
+olsr_hello05_control_n100_s1,330.0,fail,5,True,True,0.13652700000000095,0.00942800000001398,0.13652700000000095,448.0,3,1
+olsr_hello05_control_n100_s1,386.0,fail,5,True,True,19.477340000000027,0.0032850000000053114,19.477340000000027,448.0,0,0
+olsr_hello05_control_n100_s1,403.0,fail,3,True,True,2.8624710000000277,0.002410000000054424,2.8624710000000277,448.0,5,5
+olsr_hello05_control_n100_s1,428.0,fail,4,True,False,,,20.0,448.0,0,0
