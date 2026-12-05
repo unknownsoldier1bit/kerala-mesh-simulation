@@ -902,6 +902,7 @@ main(int argc, char* argv[])
     std::string energyModel = "states";
     bool rtsCts = false;
     bool aodvMacFeedback = true;
+    double olsrHello = 0; // 0 = ns-3 default (2 s)
     double idleCurrentA = STATE_CURRENT_A[0];
     double txPowerDbm = 16.0206; // ns-3 WifiPhy default
     std::string lossModel = "range";
@@ -926,6 +927,9 @@ main(int argc, char* argv[])
     cmd.AddValue("logRefLoss", "Path loss (dB) at 1 m for --lossModel=logdistance", logRefLoss);
     cmd.AddValue("energyJ", "Initial battery energy per node (J); 0 = unlimited (energy still measured)", energyJ);
     cmd.AddValue("rtsCts", "Use RTS/CTS for every unicast frame (default: off, as in ns-3)", rtsCts);
+    cmd.AddValue("olsrHello",
+                 "Diagnostic: OLSR HelloInterval in s (neighbour hold time = 3 x this); 0 = ns-3 default (2 s)",
+                 olsrHello);
     cmd.AddValue("aodvMacFeedback",
                  "Diagnostic: false = AODV ignores the MAC's retry-limit reports and detects dead "
                  "neighbours by missed HELLOs only (default: true, as in ns-3)",
@@ -1035,6 +1039,10 @@ main(int argc, char* argv[])
     }
     else if (g_protocol == "olsr")
     {
+        if (olsrHello > 0)
+        {
+            olsr.Set("HelloInterval", TimeValue(Seconds(olsrHello)));
+        }
         list.Add(olsr, 100);
         internet.SetRoutingHelper(list);
     }

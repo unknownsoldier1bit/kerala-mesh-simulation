@@ -171,3 +171,20 @@ As a testable statement (Claude): if this is right, the flooded runs show fewer 
 - It is not the whole reason the gap narrows from 24 points to 8.5-15.7. On packets that had a path, AODV gains 4-7 points (the effect above), but OLSR also loses 0.5-5.5 points. And packets with no path are lost by both protocols, which pulls the two overall figures together.
 - Where OLSR's lost packets died in the flooded acute phase, per run: 79-114 had no route at the source, 12-36 were sent to a next hop that never acknowledged, 2-8 ran out of hops, 3-6 found no route at a relay.
 
+
+## Diagnosis 4: why OLSR loses packets that still had a path when devices flood (5 Dec 2026)
+
+Known before: Kerala-anchored scenario, 100 nodes, acute phase. Counting only packets sent while a path existed, OLSR delivers 100.0% within 1 s without flooding and 94.5-99.5% with flooding. AODV notices a dead neighbour when a frame goes unacknowledged; OLSR only when the neighbour's HELLOs have been missing for 6 s (3 x HELLO interval of 2 s). In the flooded runs OLSR sends 12-36 data packets per run to a next hop that never acknowledges, against none without flooding.
+
+Question asked: why does OLSR lose those packets, and what does that say about the "frequent breaks" part of the premise?
+
+Saksham's answer, before any test:
+
+> dont know. run simulations in background while explaining
+
+So there is no prediction to test for this one.
+
+Test (`diag_olsrhello100`, 50 runs): the same Kerala-anchored 100-node runs (same topologies, flows, failures and batteries as `kerala100`), OLSR only, with HELLO every 0.5 s instead of 2 s, so a dead neighbour is dropped after 1.5 s instead of 6 s. Everything else unchanged. Side effect: 4 times as many HELLOs.
+
+### What actually happened (fill in after the runs)
+

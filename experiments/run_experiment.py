@@ -105,6 +105,12 @@ def grid(name):
     if name == "diag_sparse100":  # diagnosis: 100-node baseline in a 1 km square (a quarter of the density)
         return standard_runs(name, scenarios=["baseline"], nodes=[100], flows=[10], severities=[None],
                              protocols=["aodv", "olsr"], area=1000.0)
+    if name == "diag_olsrhello100":  # diagnosis: Kerala-anchored, 100 nodes, OLSR HELLO every 0.5 s (hold 1.5 s)
+        runs = kerala.kerala_runs(name, ["olsr"], SEEDS, nodes=(100,))
+        for r in runs:
+            r.update(olsr_hello=0.5)
+            r["run_id"] = r["run_id"].replace("olsr_", "olsr_hello05_", 1)
+        return runs
     if name == "kerala100":  # same as kerala, with 100 nodes
         return kerala.kerala_runs(name, PROTOCOLS, SEEDS, nodes=(100,))
     raise SystemExit(f"unknown experiment {name}")
@@ -200,6 +206,8 @@ def command(cfg, out_dir):
         args.append(f"--energyModel={cfg['energy_model']}")
     if cfg.get("rts_cts"):
         args.append("--rtsCts=true")
+    if cfg.get("olsr_hello"):
+        args.append(f"--olsrHello={cfg['olsr_hello']}")
     if cfg.get("aodv_mac_feedback") is False:
         args.append("--aodvMacFeedback=false")
     if cfg.get("loss_model", "range") == "logdistance":
