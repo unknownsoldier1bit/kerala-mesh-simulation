@@ -186,5 +186,11 @@ So there is no prediction to test for this one.
 
 Test (`diag_olsrhello100`, 50 runs): the same Kerala-anchored 100-node runs (same topologies, flows, failures and batteries as `kerala100`), OLSR only, with HELLO every 0.5 s instead of 2 s, so a dead neighbour is dropped after 1.5 s instead of 6 s. Everything else unchanged. Side effect: 4 times as many HELLOs.
 
-### What actually happened (fill in after the runs)
+Check of the stored `kerala100` runs, done while the test runs (`experiments/analyze_olsr_stale.py`):
+
+- 383 path-existed packets lost by OLSR in the acute phase across the 40 flooded runs: 369 (96%) at the MAC after the retry limit (sent to a next hop that never acknowledged), 14 ran out of hops (a loop).
+- 99% of those 369 were dropped by a device one of whose neighbours had died in the previous 6 s; every lost packet was sent within 6 s of a death.
+- Devices die every 4.3 s on average with 27% flooded and every 2.3 s with 50% (12 or 23 deaths on 15-16 Aug alone, in 30 simulated seconds), so a 6 s blind spot covers 90% of the acute phase.
+
+### What actually happened in the test (fill in after the runs)
 
